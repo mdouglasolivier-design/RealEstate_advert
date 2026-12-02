@@ -28,6 +28,7 @@ class EstateProperty(models.Model):
     property_type_id = fields.Many2one('estate.property.type', string='Property Type')
     tag_ids = fields.Many2many('estate.property.tag', string='Tags')
     salesperson_id = fields.Many2one('res.users', default=lambda self: self.env.user)
+    offer_ids = fields.One2many('estate.property.offer', 'property_id', string='Offers')
 
     _sql_constraints = [
         ('check_expected_price', 'CHECK(expected_price > 0)',
