@@ -1,4 +1,11 @@
+
+
 {
-    "xml.symbols.enabled": false,
-    "python.languageServer": "None"
+    "python.defaultInterpreterPath": "C:/odoo-dev/custom_addons/real_estate_ad/.venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "C:/Program Files/Odoo 18.0.20261023/server"
+    ],
+    "python.analysis.autoSearchPaths": true
 }
+
+    
