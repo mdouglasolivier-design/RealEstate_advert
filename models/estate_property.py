@@ -2,7 +2,6 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
-
 class EstateProperty(models.Model):
     _name = 'estate.property'
     _description = 'Real Estate Advertisement'

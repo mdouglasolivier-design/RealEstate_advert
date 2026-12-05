@@ -15,6 +15,13 @@ An Odoo 17 add-on for creating and managing real estate property advertisements 
 - Odoo 17.0
 - The `base` Odoo module
 
+## Module structure
+
+- `models/`: Python model definitions.
+- `security/ir.model.access.csv`: model access rights.
+- `views/`: model forms, lists, search views, actions, and menus.
+- `__manifest__.py`: module metadata and ordered data-file loading.
+
 ## Installation
 
 1. Copy or clone this directory into an Odoo add-ons directory.
