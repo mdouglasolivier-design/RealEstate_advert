@@ -49,10 +49,12 @@
                                 <tbody>
                                     <tr t-foreach="doc.offer_ids" t-as="offer">
                                         <td><span t-field="offer.partner_id"/></td>
-                                        <td t-field="offer.price"
-                                            t-options="{'widget': 'monetary', 'display_currency': offer.currency_id}"/>
-                                        <td t-field="offer.date_deadline"/>
-                                        <td t-field="offer.status"/>
+                                        <td>
+                                            <span t-field="offer.price"
+                                                  t-options="{'widget': 'monetary', 'display_currency': offer.currency_id}"/>
+                                        </td>
+                                        <td><span t-field="offer.date_deadline"/></td>
+                                        <td><span t-field="offer.status"/></td>
                                     </tr>
                                 </tbody>
                             </table>
