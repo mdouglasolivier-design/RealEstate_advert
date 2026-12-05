@@ -3,46 +3,139 @@
     <template id="website_property_list" name="Real Estate Properties">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="container py-5">
-                    <h1>Available Properties</h1>
-                    <form action="/real-estate/properties" method="get" class="mb-4">
-                        <div class="input-group">
-                            <input type="search" name="search" class="form-control"
-                                   placeholder="Search properties"
-                                   t-att-value="search"/>
-                            <button type="submit" class="btn btn-primary">Search</button>
+                <section class="estate-listing-hero">
+                    <div class="container">
+                        <div class="row align-items-end g-4">
+                            <div class="col-lg-7">
+                                <p class="estate-eyebrow">Real Estate</p>
+                                <h1 class="display-4 fw-semibold mb-3">
+                                    Find a place to call home
+                                </h1>
+                                <p class="lead mb-0">
+                                    Explore available properties and find the right space for you.
+                                </p>
+                            </div>
+                            <div class="col-lg-5">
+                                <form action="/real-estate/properties" method="get"
+                                      role="search" class="estate-search-form">
+                                    <label for="estate-property-search" class="visually-hidden">
+                                        Search by property title
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <input id="estate-property-search" type="search"
+                                               name="search" class="form-control"
+                                               placeholder="Search properties"
+                                               t-att-value="search"/>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-search me-2" aria-hidden="true"/>
+                                            Search
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
-                    </form>
+                    </div>
+                </section>
+
+                <section class="container estate-listing-section">
+                    <div class="d-flex flex-column flex-md-row justify-content-between
+                                align-items-md-end gap-2 mb-4">
+                        <div>
+                            <p class="estate-eyebrow mb-2">Explore</p>
+                            <h2 class="h1 mb-1">
+                                <t t-if="search">Search results</t>
+                                <t t-else="">Available properties</t>
+                            </h2>
+                            <p class="text-muted mb-0" t-if="search">
+                                Results for “<t t-out="search"/>”
+                            </p>
+                        </div>
+                        <p class="text-muted mb-1" t-if="properties">
+                            <span t-out="len(properties)"/> properties
+                        </p>
+                    </div>
+
                     <div t-if="properties" class="row g-4">
                         <div t-foreach="properties" t-as="property"
-                             class="col-12 col-md-6 col-lg-4">
-                            <article class="card h-100 estate-property-card">
-                                <div class="card-body">
-                                    <h2 class="h5">
-                                        <a t-att-href="'/real-estate/properties/%s' % property.id">
+                             class="col-12 col-md-6 col-xl-4">
+                            <article class="card estate-property-card h-100">
+                                <a class="estate-property-art"
+                                   t-att-href="'/real-estate/properties/%s' % property.id"
+                                   t-att-aria-label="'View ' + property.name">
+                                    <span class="estate-property-art__icon" aria-hidden="true">
+                                        <i class="fa fa-home"/>
+                                    </span>
+                                    <span class="estate-property-badge">
+                                        <t t-if="property.state == 'offer'">Offers received</t>
+                                        <t t-else="">For sale</t>
+                                    </span>
+                                </a>
+                                <div class="card-body d-flex flex-column p-4">
+                                    <p class="estate-property-type text-muted mb-2"
+                                       t-if="property.property_type_id">
+                                        <span t-field="property.property_type_id"/>
+                                    </p>
+                                    <h3 class="h4 mb-2">
+                                        <a class="estate-property-title"
+                                           t-att-href="'/real-estate/properties/%s' % property.id">
                                             <span t-field="property.name"/>
                                         </a>
-                                    </h2>
-                                    <p class="text-muted">
-                                        <span t-if="property.postcode" t-field="property.postcode"/>
-                                        <span t-if="property.bedrooms">
-                                            · <span t-field="property.bedrooms"/> bedrooms
-                                        </span>
-                                        <span t-if="property.living_area">
-                                            · <span t-field="property.living_area"/> m²
-                                        </span>
+                                    </h3>
+                                    <p class="text-muted mb-3" t-if="property.description">
+                                        <t t-out="(property.description or '')[:120]"/>
+                                        <t t-if="len(property.description or '') &gt; 120">…</t>
                                     </p>
-                                    <p class="estate-property-price">
-                                        <span t-field="property.expected_price"
-                                              t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/>
-                                    </p>
+                                    <ul class="estate-property-facts list-unstyled d-flex flex-wrap
+                                               gap-3 mb-4">
+                                        <li t-if="property.bedrooms">
+                                            <i class="fa fa-bed me-1" aria-hidden="true"/>
+                                            <span t-field="property.bedrooms"/> bedrooms
+                                        </li>
+                                        <li t-if="property.living_area">
+                                            <i class="fa fa-arrows-alt me-1" aria-hidden="true"/>
+                                            <span t-field="property.living_area"/> m²
+                                        </li>
+                                        <li t-if="property.postcode">
+                                            <i class="fa fa-map-marker me-1" aria-hidden="true"/>
+                                            <span t-field="property.postcode"/>
+                                        </li>
+                                    </ul>
+                                    <div class="mt-auto d-flex justify-content-between
+                                                align-items-end gap-3">
+                                        <div>
+                                            <span class="estate-price-label">Asking price</span>
+                                            <p class="estate-property-price mb-0">
+                                                <span t-field="property.expected_price"
+                                                      t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/>
+                                            </p>
+                                        </div>
+                                        <a class="btn btn-outline-primary"
+                                           t-att-href="'/real-estate/properties/%s' % property.id">
+                                            View details
+                                        </a>
+                                    </div>
                                 </div>
                             </article>
                         </div>
                     </div>
-                    <p t-else="" class="alert alert-info">
-                        No properties are currently available.
-                    </p>
+
+                    <div t-else="" class="estate-empty-state text-center py-5 px-3">
+                        <span class="estate-empty-state__icon mb-3" aria-hidden="true">
+                            <i class="fa fa-search"/>
+                        </span>
+                        <h2 class="h3">
+                            <t t-if="search">No matching properties</t>
+                            <t t-else="">No properties available yet</t>
+                        </h2>
+                        <p class="text-muted mb-4">
+                            Try another search, or contact our team for help finding a property.
+                        </p>
+                        <a t-if="search" href="/real-estate/properties"
+                           class="btn btn-outline-primary me-2">
+                            Clear search
+                        </a>
+                        <a href="/contactus" class="btn btn-primary">Contact us</a>
+                    </div>
                 </section>
             </div>
         </t>
@@ -51,37 +144,99 @@
     <template id="website_property_detail" name="Real Estate Property">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="container py-5">
-                    <a href="/real-estate/properties" class="btn btn-link px-0">
-                        Back to properties
-                    </a>
-                    <h1><span t-field="property.name"/></h1>
-                    <p class="estate-property-price">
-                        <span t-field="property.expected_price"
-                              t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/>
-                    </p>
-                    <div class="row">
+                <section class="container estate-property-detail py-4 py-lg-5">
+                    <nav aria-label="Breadcrumb" class="mb-4">
+                        <a href="/real-estate/properties" class="estate-back-link">
+                            <i class="fa fa-arrow-left me-2" aria-hidden="true"/>
+                            All properties
+                        </a>
+                    </nav>
+                    <div class="row g-4 g-xl-5">
                         <div class="col-lg-8">
-                            <p t-if="property.description" t-field="property.description"/>
-                            <dl class="row">
-                                <dt class="col-sm-4">Property Type</dt>
-                                <dd class="col-sm-8">
-                                    <span t-field="property.property_type_id"/>
-                                </dd>
-                                <dt class="col-sm-4">Postcode</dt>
-                                <dd class="col-sm-8"><span t-field="property.postcode"/></dd>
-                                <dt class="col-sm-4">Bedrooms</dt>
-                                <dd class="col-sm-8"><span t-field="property.bedrooms"/></dd>
-                                <dt class="col-sm-4">Living Area</dt>
-                                <dd class="col-sm-8">
-                                    <span t-field="property.living_area"/> m²
-                                </dd>
-                                <dt class="col-sm-4">Available From</dt>
-                                <dd class="col-sm-8">
-                                    <span t-field="property.date_availability"/>
-                                </dd>
-                            </dl>
+                            <div class="estate-detail-art mb-4" aria-hidden="true">
+                                <i class="fa fa-home"/>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                <span class="estate-property-badge estate-property-badge--inline">
+                                    <t t-if="property.state == 'offer'">Offers received</t>
+                                    <t t-else="">For sale</t>
+                                </span>
+                                <span class="text-muted" t-if="property.reference">
+                                    Reference <span t-field="property.reference"/>
+                                </span>
+                            </div>
+                            <p class="estate-eyebrow mb-2" t-if="property.property_type_id">
+                                <span t-field="property.property_type_id"/>
+                            </p>
+                            <h1 class="display-5 fw-semibold mb-3">
+                                <span t-field="property.name"/>
+                            </h1>
+                            <p class="estate-property-location text-muted mb-4"
+                               t-if="property.postcode">
+                                <i class="fa fa-map-marker me-2" aria-hidden="true"/>
+                                <span t-field="property.postcode"/>
+                            </p>
+
+                            <div class="estate-detail-facts row g-3 mb-5">
+                                <div class="col-6 col-md-4" t-if="property.bedrooms">
+                                    <div class="estate-detail-fact">
+                                        <i class="fa fa-bed" aria-hidden="true"/>
+                                        <span class="estate-detail-fact__value">
+                                            <span t-field="property.bedrooms"/>
+                                        </span>
+                                        <span class="estate-detail-fact__label">Bedrooms</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4" t-if="property.living_area">
+                                    <div class="estate-detail-fact">
+                                        <i class="fa fa-arrows-alt" aria-hidden="true"/>
+                                        <span class="estate-detail-fact__value">
+                                            <span t-field="property.living_area"/> m²
+                                        </span>
+                                        <span class="estate-detail-fact__label">Living area</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4" t-if="property.garden">
+                                    <div class="estate-detail-fact">
+                                        <i class="fa fa-leaf" aria-hidden="true"/>
+                                        <span class="estate-detail-fact__value">
+                                            <span t-field="property.garden_area"/> m²
+                                        </span>
+                                        <span class="estate-detail-fact__label">Garden</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4" t-if="property.date_availability">
+                                    <div class="estate-detail-fact">
+                                        <i class="fa fa-calendar" aria-hidden="true"/>
+                                        <span class="estate-detail-fact__value"
+                                              t-field="property.date_availability"/>
+                                        <span class="estate-detail-fact__label">Available from</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <section t-if="property.description" class="estate-description">
+                                <h2 class="h3 mb-3">About this property</h2>
+                                <div t-field="property.description"/>
+                            </section>
                         </div>
+                        <aside class="col-lg-4">
+                            <div class="card estate-contact-card">
+                                <div class="card-body p-4">
+                                    <span class="estate-price-label">Asking price</span>
+                                    <p class="estate-property-price estate-property-price--large mb-4">
+                                        <span t-field="property.expected_price"
+                                              t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/>
+                                    </p>
+                                    <a href="/contactus" class="btn btn-primary btn-lg w-100">
+                                        Contact us about this property
+                                    </a>
+                                    <p class="small text-muted mt-3 mb-0">
+                                        Our team can provide more information and arrange a viewing.
+                                    </p>
+                                </div>
+                            </div>
+                        </aside>
                     </div>
                 </section>
             </div>

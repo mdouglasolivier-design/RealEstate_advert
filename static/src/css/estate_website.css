@@ -1,14 +1,228 @@
+.estate-listing-hero {
+    background:
+        radial-gradient(ellipse at 85% 20%, rgb(255 255 255 / 70%), transparent 35%),
+        linear-gradient(120deg, #f3f5ef, #eef3f6);
+}
+
+.estate-listing-hero > .container {
+    padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.estate-eyebrow {
+    color: var(--o-color-1, #5f4b8b);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.estate-search-form .form-control,
+.estate-search-form .btn {
+    min-height: 3.5rem;
+}
+
+.estate-search-form .form-control {
+    border-color: #d7dce0;
+}
+
+.estate-listing-section {
+    padding-block: clamp(3rem, 6vw, 5rem);
+}
+
 .estate-property-card {
-    border-color: #dee2e6;
-    transition: box-shadow 0.15s ease-in-out;
+    overflow: hidden;
+    border: 1px solid #e5e8eb;
+    border-radius: 0.9rem;
+    box-shadow: 0 0.2rem 0.9rem rgb(22 34 51 / 5%);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .estate-property-card:hover {
-    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 10%);
+    transform: translateY(-3px);
+    box-shadow: 0 0.8rem 1.8rem rgb(22 34 51 / 11%);
+}
+
+.estate-property-art,
+.estate-detail-art {
+    position: relative;
+    display: grid;
+    min-height: 12rem;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 70% 30%, rgb(255 255 255 / 70%), transparent 28%),
+        linear-gradient(135deg, #dce8e2, #e8e4ef);
+    color: var(--o-color-1, #5f4b8b);
+}
+
+.estate-property-art {
+    text-decoration: none;
+}
+
+.estate-property-art::after,
+.estate-detail-art::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 35%;
+    background: linear-gradient(transparent, rgb(29 39 48 / 12%));
+    content: "";
+}
+
+.estate-property-art__icon,
+.estate-detail-art > i {
+    display: grid;
+    width: 5rem;
+    height: 5rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 60%);
+    font-size: 2rem;
+    transition: transform 0.18s ease;
+}
+
+.estate-property-art:hover .estate-property-art__icon {
+    transform: scale(1.06);
+}
+
+.estate-property-badge {
+    position: absolute;
+    z-index: 1;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.38rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 999px;
+    background: #fff;
+    color: #25313b;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.estate-property-badge--inline {
+    position: static;
+    display: inline-flex;
+}
+
+.estate-property-type,
+.estate-price-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.estate-property-title {
+    color: inherit;
+    text-decoration: none;
+}
+
+.estate-property-title:hover {
+    color: var(--o-color-1, #5f4b8b);
+}
+
+.estate-property-facts {
+    color: #58636d;
+    font-size: 0.9rem;
+}
+
+.estate-property-facts .fa {
+    color: var(--o-color-1, #5f4b8b);
+}
+
+.estate-price-label {
+    color: #68737d;
 }
 
 .estate-property-price {
-    color: #155eef;
+    color: var(--o-color-1, #5f4b8b);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.estate-property-price--large {
+    font-size: 1.8rem;
+}
+
+.estate-empty-state {
+    border: 1px dashed #cbd2d8;
+    border-radius: 1rem;
+    background: #fafbfc;
+}
+
+.estate-empty-state__icon {
+    display: inline-grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef0f4;
+    color: var(--o-color-1, #5f4b8b);
     font-size: 1.25rem;
-    font-weight: 600;
+}
+
+.estate-property-detail {
+    min-height: 60vh;
+}
+
+.estate-back-link {
+    color: #53606a;
+    text-decoration: none;
+}
+
+.estate-back-link:hover {
+    color: var(--o-color-1, #5f4b8b);
+}
+
+.estate-detail-art {
+    min-height: clamp(14rem, 35vw, 24rem);
+    border-radius: 1rem;
+    font-size: 3rem;
+}
+
+.estate-detail-fact {
+    display: flex;
+    min-height: 7rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid #e5e8eb;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.estate-detail-fact > .fa {
+    color: var(--o-color-1, #5f4b8b);
+}
+
+.estate-detail-fact__value {
+    font-weight: 700;
+}
+
+.estate-detail-fact__label {
+    color: #68737d;
+    font-size: 0.85rem;
+}
+
+.estate-description {
+    max-width: 52rem;
+    line-height: 1.75;
+}
+
+.estate-contact-card {
+    position: sticky;
+    top: 2rem;
+    border: 1px solid #e5e8eb;
+    border-radius: 0.9rem;
+    box-shadow: 0 0.5rem 1.5rem rgb(22 34 51 / 7%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .estate-property-card,
+    .estate-property-art__icon {
+        transition: none;
+    }
+
+    .estate-property-card:hover {
+        transform: none;
+    }
 }
