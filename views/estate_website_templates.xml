@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_property_list" name="Real Estate Properties">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="container py-5">
+                    <h1>Available Properties</h1>
+                    <form action="/real-estate/properties" method="get" class="mb-4">
+                        <div class="input-group">
+                            <input type="search" name="search" class="form-control"
+                                   placeholder="Search properties"
+                                   t-att-value="search"/>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                    <div t-if="properties" class="row g-4">
+                        <div t-foreach="properties" t-as="property"
+                             class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 estate-property-card">
+                                <div class="card-body">
+                                    <h2 class="h5">
+                                        <a t-att-href="'/real-estate/properties/%s' % property.id">
+                                            <span t-field="property.name"/>
+                                        </a>
+                                    </h2>
+                                    <p class="text-muted">
+                                        <span t-if="property.postcode" t-field="property.postcode"/>
+                                        <span t-if="property.bedrooms">
+                                            · <span t-field="property.bedrooms"/> bedrooms
+                                        </span>
+                                        <span t-if="property.living_area">
+                                            · <span t-field="property.living_area"/> m²
+                                        </span>
+                                    </p>
+                                    <p class="estate-property-price">
+                                        <span t-field="property.expected_price"
+                                              t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/>
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <p t-else="" class="alert alert-info">
+                        No properties are currently available.
+                    </p>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="website_property_detail" name="Real Estate Property">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="container py-5">
+                    <a href="/real-estate/properties" class="btn btn-link px-0">
+                        Back to properties
+                    </a>
+                    <h1><span t-field="property.name"/></h1>
+                    <p class="estate-property-price">
+                        <span t-field="property.expected_price"
+                              t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/>
+                    </p>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <p t-if="property.description" t-field="property.description"/>
+                            <dl class="row">
+                                <dt class="col-sm-4">Property Type</dt>
+                                <dd class="col-sm-8">
+                                    <span t-field="property.property_type_id"/>
+                                </dd>
+                                <dt class="col-sm-4">Postcode</dt>
+                                <dd class="col-sm-8"><span t-field="property.postcode"/></dd>
+                                <dt class="col-sm-4">Bedrooms</dt>
+                                <dd class="col-sm-8"><span t-field="property.bedrooms"/></dd>
+                                <dt class="col-sm-4">Living Area</dt>
+                                <dd class="col-sm-8">
+                                    <span t-field="property.living_area"/> m²
+                                </dd>
+                                <dt class="col-sm-4">Available From</dt>
+                                <dd class="col-sm-8">
+                                    <span t-field="property.date_availability"/>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

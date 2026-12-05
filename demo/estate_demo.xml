@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="partner_demo_buyer" model="res.partner">
+            <field name="name">Alex Morgan</field>
+            <field name="email">alex.morgan@example.com</field>
+        </record>
+
+        <record id="property_type_demo_apartment" model="estate.property.type">
+            <field name="name">Apartment</field>
+        </record>
+        <record id="property_type_demo_house" model="estate.property.type">
+            <field name="name">House</field>
+        </record>
+
+        <record id="property_tag_demo_new" model="estate.property.tag">
+            <field name="name">New listing</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="property_demo_apartment" model="estate.property">
+            <field name="name">Bright city apartment</field>
+            <field name="description">A sample apartment for exploring the property workflow.</field>
+            <field name="postcode">10001</field>
+            <field name="property_type_id" ref="property_type_demo_apartment"/>
+            <field name="tag_ids" eval="[(6, 0, [ref('property_tag_demo_new')])]"/>
+            <field name="expected_price">245000</field>
+            <field name="bedrooms">2</field>
+            <field name="living_area">84</field>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="offer_demo_apartment" model="estate.property.offer">
+            <field name="property_id" ref="property_demo_apartment"/>
+            <field name="partner_id" ref="partner_demo_buyer"/>
+            <field name="price">240000</field>
+            <field name="validity">14</field>
+        </record>
+
+        <record id="property_demo_house" model="estate.property">
+            <field name="name">Family garden house</field>
+            <field name="description">A sample house available for viewing.</field>
+            <field name="postcode">10002</field>
+            <field name="property_type_id" ref="property_type_demo_house"/>
+            <field name="expected_price">390000</field>
+            <field name="bedrooms">4</field>
+            <field name="living_area">156</field>
+            <field name="garden" eval="True"/>
+            <field name="garden_area">65</field>
+            <field name="website_published" eval="True"/>
+        </record>
+    </data>
+</odoo>

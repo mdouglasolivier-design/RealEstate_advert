@@ -8,6 +8,7 @@
                   decoration-success="state == 'offer'"
                   decoration-muted="state in ('sold', 'cancelled')">
                 <field name="name"/>
+                <field name="reference"/>
                 <field name="property_type_id"/>
                 <field name="postcode"/>
                 <field name="bedrooms"/>
@@ -26,6 +27,8 @@
         <field name="arch" type="xml">
             <form string="Advertisement">
                 <header>
+                    <button name="action_open_offer_wizard" type="object" string="New Offer"
+                            invisible="state in ('sold', 'cancelled')"/>
                     <button name="action_sold" type="object" string="Sold" class="oe_highlight"
                             invisible="state in ('sold', 'cancelled')"/>
                     <button name="action_cancel" type="object" string="Cancel"
@@ -40,13 +43,15 @@
                     </div>
                     <group>
                         <group>
+                            <field name="reference"/>
+                            <field name="currency_id"/>
                             <field name="property_type_id" options="{'no_create': True}"/>
                             <field name="postcode"/>
                             <field name="date_availability"/>
                         </group>
                         <group>
-                            <field name="expected_price"/>
-                            <field name="selling_price"/>
+                            <field name="expected_price" widget="monetary"/>
+                            <field name="selling_price" widget="monetary"/>
                         </group>
                     </group>
                     <notebook>
@@ -63,6 +68,7 @@
                         <page string="Offers">
                             <field name="offer_ids" nolabel="1">
                                 <tree editable="bottom">
+                                    <field name="currency_id" column_invisible="1"/>
                                     <field name="price"/>
                                     <field name="partner_id"/>
                                     <field name="validity"/>
@@ -78,6 +84,7 @@
                         <page string="Other Info">
                             <group>
                                 <field name="salesperson_id"/>
+                                <field name="website_published"/>
                                 <field name="active"/>
                             </group>
                         </page>

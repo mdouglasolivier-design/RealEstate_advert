@@ -1,0 +1,14 @@
+.estate-property-card {
+    border-color: #dee2e6;
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.estate-property-card:hover {
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 10%);
+}
+
+.estate-property-price {
+    color: #155eef;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
